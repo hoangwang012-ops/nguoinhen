@@ -206,7 +206,7 @@
 
     .hud-title {
       font-weight: 900;
-      font-size: clamp(13px, 1.9vw, 16px);
+      font-size: clamp(23px, 1.9vw, 16px);
       color: #b91c1c;
       line-height: 1.2;
     }
@@ -326,11 +326,11 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
     }
 
-    /* Spider-Man Character */
+    /* Spider-Man Character Container */
     #spiderman {
       position: absolute;
-      width: clamp(104px, 14vw, 148px);
-      height: clamp(156px, 21vw, 222px);
+      width: clamp(114px, 15vw, 158px);
+      height: clamp(160px, 21vw, 222px);
       left: 84%;
       top: 66%;
       transform: translate(-50%, -50%) rotate(0deg);
@@ -340,22 +340,62 @@
       will-change: left, top, transform;
     }
 
+    /* Hai SVG: 1 cái đứng/giữ câu/buồn, 1 cái tư thế con nhện đang bò trên tường/trần */
+    #sp-svg-stand {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #sp-svg-crawl {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Khi leo tường hoặc bò trần -> chuyển sang SVG tư thế con nhện đang bò */
+    #spiderman.crawling #sp-svg-stand { display: none; }
+    #spiderman.crawling #sp-svg-crawl { display: block; }
+
+    /* Khớp tay chân cho tư thế đứng */
     #sp-head { transform-origin: 60px 44px; transition: transform 0.35s ease; }
     #sp-arm-left { transform-origin: 38px 60px; transition: transform 0.3s ease; }
     #sp-arm-right { transform-origin: 82px 60px; transition: transform 0.3s ease; }
     #sp-leg-left { transform-origin: 48px 115px; transition: transform 0.3s ease; }
     #sp-leg-right { transform-origin: 72px 115px; transition: transform 0.3s ease; }
 
-    /* Climbing animation */
-    #spiderman.crawling #sp-arm-left { animation: armL 0.34s ease-in-out infinite alternate; }
-    #spiderman.crawling #sp-arm-right { animation: armR 0.34s ease-in-out infinite alternate; }
-    #spiderman.crawling #sp-leg-left { animation: legL 0.34s ease-in-out infinite alternate; }
-    #spiderman.crawling #sp-leg-right { animation: legR 0.34s ease-in-out infinite alternate; }
+    /* Khớp cho tư thế con nhện đang bò (4 chi gập dang rộng bám bề mặt) */
+    #sp-crawl-arm-l { transform-origin: 54px 66px; }
+    #sp-crawl-arm-r { transform-origin: 86px 66px; }
+    #sp-crawl-leg-l { transform-origin: 56px 104px; }
+    #sp-crawl-leg-r { transform-origin: 84px 104px; }
+    #sp-crawl-body  { transform-origin: 70px 85px; }
 
-    @keyframes armL { from { transform: rotate(-40deg); } to { transform: rotate(22deg); } }
-    @keyframes armR { from { transform: rotate(40deg); } to { transform: rotate(-22deg); } }
-    @keyframes legL { from { transform: rotate(26deg); } to { transform: rotate(-22deg); } }
-    @keyframes legR { from { transform: rotate(-26deg); } to { transform: rotate(22deg); } }
+    #spiderman.crawling #sp-crawl-arm-l { animation: spArmCrawlL 0.28s ease-in-out infinite alternate; }
+    #spiderman.crawling #sp-crawl-arm-r { animation: spArmCrawlR 0.28s ease-in-out infinite alternate; }
+    #spiderman.crawling #sp-crawl-leg-l { animation: spLegCrawlL 0.28s ease-in-out infinite alternate; }
+    #spiderman.crawling #sp-crawl-leg-r { animation: spLegCrawlR 0.28s ease-in-out infinite alternate; }
+    #spiderman.crawling #sp-crawl-body  { animation: spBodyCrawl 0.28s ease-in-out infinite alternate; }
+
+    @keyframes spArmCrawlL {
+      from { transform: rotate(-14deg) translate(-2px, -5px); }
+      to   { transform: rotate(12deg) translate(2px, 5px); }
+    }
+    @keyframes spArmCrawlR {
+      from { transform: rotate(12deg) translate(-2px, 5px); }
+      to   { transform: rotate(-14deg) translate(2px, -5px); }
+    }
+    @keyframes spLegCrawlL {
+      from { transform: rotate(14deg) translate(-2px, 6px); }
+      to   { transform: rotate(-14deg) translate(2px, -6px); }
+    }
+    @keyframes spLegCrawlR {
+      from { transform: rotate(-14deg) translate(2px, -6px); }
+      to   { transform: rotate(14deg) translate(-2px, 6px); }
+    }
+    @keyframes spBodyCrawl {
+      from { transform: translateY(-2px); }
+      to   { transform: translateY(2px); }
+    }
 
     /* Holding sentence banner horizontally */
     #spiderman.holding #sp-arm-left { transform: rotate(84deg); }
@@ -372,7 +412,7 @@
     #carried-slip {
       position: absolute;
       left: 50%;
-      top: 12px;
+      top: 6px;
       transform: translateX(-50%);
       background: #fff9c4;
       border: 2px solid #d97706;
@@ -384,6 +424,7 @@
       display: none;
       white-space: nowrap;
       box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+      z-index: 3;
     }
 
     /* Assembled Sentence Banner & Translation */
@@ -585,7 +626,6 @@
     .btn-amber { background: #d97706; }
     .btn-green { background: #059669; }
     .btn-purple { background: #7c3aed; }
-/* Nút và hộp thoại Hướng dẫn */
     .btn-teal { background: #0d9488; }
 
     #help-modal {
@@ -604,7 +644,7 @@
     }
 
     .help-card {
-      width: min(94vw, 520px);
+      width: min(94vw, 1020px);
       background: #fffdf7;
       border: 4px solid #0d9488;
       border-radius: 20px;
@@ -625,7 +665,7 @@
     .help-list {
       margin: 0 0 16px 0;
       padding-left: 20px;
-      font-size: clamp(14px, 2vw, 16px);
+      font-size: clamp(24px, 2vw, 16px);
       line-height: 1.55;
       font-weight: 600;
     }
@@ -638,6 +678,7 @@
       display: flex;
       justify-content: center;
     }
+
     /* Fireworks Canvas */
     #fw-canvas {
       position: fixed;
@@ -668,12 +709,12 @@
     <header class="hud-top">
       <div class="hud-card">
         <div>
-          <div class="hud-title">🕸️ NGƯỜI NHỆN HỌC TIẾNG ANH</div>
+          <div class="hud-title">🕸️NGƯỜI NHỆN HỌC TIẾNG ANH (2000 CÂU)</div>
           <div class="hud-status" id="status-text">Nhấn BẮT ĐẦU hoặc chọn từng từ trên trần nhà!</div>
         </div>
       </div>
       <div class="hud-card">
-        <span class="hud-stat" id="progress-text">Câu 1/12</span>
+        <span class="hud-stat" id="progress-text">Câu 1/14</span>
         <span style="color:#cbd5e1">|</span>
         <span class="hud-stat hud-score" id="score-text">Điểm: 0</span>
       </div>
@@ -691,7 +732,9 @@
     <!-- Articulated SVG Spider-Man -->
     <div id="spiderman" aria-label="Spider-Man">
       <div id="carried-slip"></div>
-      <svg viewBox="0 0 120 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- 1. TƯ THẾ ĐỨNG / GIỮ CÂU / BUỒN -->
+      <svg id="sp-svg-stand" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
         <g id="sp-leg-left">
           <path d="M48 112 L42 152 L34 166 L49 169 L54 152 L57 114 Z" fill="#1d4ed8" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
           <path d="M43 144 L34 166 L49 169 L54 146 Z" fill="#dc2626" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
@@ -735,6 +778,75 @@
           <path d="M74 25 Q68 21 63 31 Q70 35 74 25 Z" fill="#ffffff" stroke="#111827" stroke-width="2.8" stroke-linejoin="round"/>
         </g>
       </svg>
+
+      <!-- 2. TƯ THẾ CON NHỆN ĐANG BÒ (áp dụng khi leo tường và bò trần nhà) -->
+      <svg id="sp-svg-crawl" viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bóng đổ bám tường / trần -->
+        <ellipse cx="70" cy="88" rx="44" ry="52" fill="rgba(0,0,0,0.16)"/>
+
+        <!-- Chân trái gập dang rộng như chân nhện -->
+        <g id="sp-crawl-leg-l">
+          <path d="M58 100 L22 114 L26 144" fill="none" stroke="#111827" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M58 100 L22 114 L26 144" fill="none" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Ống chân đỏ + bàn chân bám tường -->
+          <path d="M24 128 L26 144" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
+          <path d="M18 144 L34 146" fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M19 144 L33 145.5" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Chân phải gập dang rộng như chân nhện -->
+        <g id="sp-crawl-leg-r">
+          <path d="M82 100 L118 114 L114 144" fill="none" stroke="#111827" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M82 100 L118 114 L114 144" fill="none" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M116 128 L114 144" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
+          <path d="M106 146 L122 144" fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M107 145.5 L121 144" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Tay trái vươn ra bám phía trước giống chân trước con nhện -->
+        <g id="sp-crawl-arm-l">
+          <path d="M55 66 L18 54 L28 22" fill="none" stroke="#111827" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M55 66 L18 54 L28 22" fill="none" stroke="#dc2626" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Mảng xanh ở bắp tay -->
+          <path d="M44 62 L27 57" fill="none" stroke="#1d4ed8" stroke-width="7.5" stroke-linecap="round"/>
+          <!-- Bàn tay bám xòe ngón -->
+          <circle cx="29" cy="20" r="6.5" fill="#dc2626" stroke="#111827" stroke-width="2.4"/>
+          <path d="M24 15 L20 11 M29 14 L29 9 M34 15 L38 12" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Tay phải vươn ra bám phía trước giống chân trước con nhện -->
+        <g id="sp-crawl-arm-r">
+          <path d="M85 66 L122 54 L112 22" fill="none" stroke="#111827" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M85 66 L122 54 L112 22" fill="none" stroke="#dc2626" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M96 62 L113 57" fill="none" stroke="#1d4ed8" stroke-width="7.5" stroke-linecap="round"/>
+          <circle cx="111" cy="20" r="6.5" fill="#dc2626" stroke="#111827" stroke-width="2.4"/>
+          <path d="M106 15 L102 12 M111 14 L111 9 M116 15 L120 11" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Thân và đầu ép thấp sát bề mặt nhìn từ trên lưng (kiểu con nhện) -->
+        <g id="sp-crawl-body">
+          <!-- Thân xanh + lưng đỏ -->
+          <ellipse cx="70" cy="84" rx="22" ry="28" fill="#1d4ed8" stroke="#111827" stroke-width="2.8"/>
+          <path d="M51 74 Q70 54 89 74 Q82 100 70 104 Q58 100 51 74 Z" fill="#dc2626" stroke="#111827" stroke-width="2.1"/>
+          <!-- Mạng nhện trên lưng -->
+          <path d="M70 60 L70 103 M56 69 L84 93 M84 69 L56 93" stroke="#111827" stroke-width="1.15" opacity="0.78"/>
+          <!-- Đai lưng đỏ -->
+          <path d="M52 101 Q70 108 88 101" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+          <!-- Biểu tượng con nhện trên lưng -->
+          <g fill="#111827">
+            <ellipse cx="70" cy="81" rx="4.5" ry="6.2"/>
+            <circle cx="70" cy="73" r="2.8"/>
+            <path d="M66 77 L58 70 M66 80 L56 80 M66 83 L58 90 M66 85 L61 95 M74 77 L82 70 M74 80 L84 80 M74 83 L82 90 M74 85 L79 95" stroke="#111827" stroke-width="1.9" stroke-linecap="round"/>
+          </g>
+          <!-- Đầu nhìn về hướng bò -->
+          <ellipse cx="70" cy="46" rx="16.5" ry="18.5" fill="#dc2626" stroke="#111827" stroke-width="2.7"/>
+          <path d="M70 28 L70 64 M55 40 L85 52 M85 40 L55 52" stroke="#111827" stroke-width="1.1" opacity="0.72"/>
+          <ellipse cx="70" cy="46" rx="10" ry="11.5" fill="none" stroke="#111827" stroke-width="1" opacity="0.6"/>
+          <!-- Đôi mắt trắng viền đen sắc nét -->
+          <path d="M56 38 Q62 32 67 42 Q61 46 56 38 Z" fill="#ffffff" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M84 38 Q78 32 73 42 Q79 46 84 38 Z" fill="#ffffff" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+        </g>
+      </svg>
     </div>
 
     <!-- Red Answer Banner (Wrong Answer) -->
@@ -750,7 +862,8 @@
         <button class="btn btn-green" id="btn-next-modal">CÂU TIẾP →</button>
       </div>
     </div>
-<!-- Hộp thoại Hướng dẫn -->
+
+    <!-- Hộp thoại Hướng dẫn -->
     <div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
       <div class="help-card">
         <div class="help-title" id="help-title">📖 HƯỚNG DẪN CHƠI</div>
@@ -767,6 +880,7 @@
         </div>
       </div>
     </div>
+
     <!-- Bottom Controls Bar (elevated cleanly above bottom edge) -->
     <nav class="controls-bar">
       <button class="btn btn-red" id="btn-start">BẮT ĐẦU</button>
@@ -782,7 +896,7 @@
   </div>
 
   <script>
-     const SENTENCES = Object.freeze([
+    const SENTENCES = Object.freeze([
   Object.freeze({ en: "The cat sits on the mat.", vi: "Con mèo ngồi trên chiếc chiếu." }),
   Object.freeze({ en: "A big dog runs fast.", vi: "Một con chó to chạy nhanh." }),
   Object.freeze({ en: "Birds fly in the sky.", vi: "Những chú chim bay trên bầu trời." }),
@@ -2898,10 +3012,7 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       });
     }
 
-    // =========================================================================
-    // =========================================================================
-    // 4. CANVAS FIREWORKS (LỚN, RỰC, NỔ ĐÚNG 5 GIÂY RỒI TẮT HẲN)
-    // =========================================================================
+    // Fireworks
     const FW_DURATION_MS = 5000;
     const FW_CONFIG = {
       innerSparks: 120,
@@ -3062,135 +3173,6 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
     }
     requestAnimationFrame(renderFireworks);
 
-    function resizeCanvas() {
-      fwCanvas.width = window.innerWidth;
-      fwCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function launchRocket() {
-      const palette = ['#ff4d6d', '#ffbe0b', '#3a86ff', '#00f5d4', '#fb5607', '#c77dff', '#80ed99', '#ff2a85'];
-      const sx = fwCanvas.width * (0.12 + Math.random() * 0.76);
-      const tx = fwCanvas.width * (0.12 + Math.random() * 0.76);
-      const ty = fwCanvas.height * (0.10 + Math.random() * 0.26);
-      rockets.push({
-        x: sx,
-        y: fwCanvas.height + 14,
-        prevX: sx,
-        prevY: fwCanvas.height + 14,
-        vx: (tx - sx) / 22,
-        vy: (ty - fwCanvas.height) / 22,
-        ty,
-        life: 22,
-        color: palette[Math.floor(Math.random() * palette.length)]
-      });
-    }
-
-    function burst(x, y, color) {
-      for (let i = 0; i < FW_CONFIG.innerSparks; i++) {
-        const ang = (Math.PI * 2 * i) / FW_CONFIG.innerSparks + (Math.random() - 0.5) * 0.14;
-        const spd = FW_CONFIG.minSpeed + Math.random() * (FW_CONFIG.maxSpeed - FW_CONFIG.minSpeed);
-        sparks.push({
-          x, y,
-          prevX: x, prevY: y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          alpha: 1,
-          decay: 0.0085 + Math.random() * 0.008,
-          size: FW_CONFIG.sparkSizeMin + Math.random() * (FW_CONFIG.sparkSizeMax - FW_CONFIG.sparkSizeMin),
-          color
-        });
-      }
-      // Vòng nổ ngoài lớn hơn để chùm pháo nở rộng rõ rệt
-      for (let i = 0; i < FW_CONFIG.outerRingSparks; i++) {
-        const ang = (Math.PI * 2 * i) / FW_CONFIG.outerRingSparks;
-        const spd = FW_CONFIG.maxSpeed * 1.12;
-        sparks.push({
-          x, y,
-          prevX: x, prevY: y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          alpha: 0.95,
-          decay: 0.011 + Math.random() * 0.006,
-          size: FW_CONFIG.sparkSizeMax * 0.95,
-          color: '#fff3b0'
-        });
-      }
-    }
-
-    function renderFireworks(now) {
-      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
-      if (now < fwUntil && now >= nextRocket) {
-        launchRocket();
-        if (Math.random() > 0.25) launchRocket();
-        nextRocket = now + FW_CONFIG.spawnIntervalMs;
-      }
-
-      fwCtx.save();
-      fwCtx.globalCompositeOperation = 'lighter';
-      fwCtx.shadowBlur = FW_CONFIG.glowBlur;
-
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.prevX = r.x;
-        r.prevY = r.y;
-        r.x += r.vx;
-        r.y += r.vy;
-        r.life--;
-
-        fwCtx.strokeStyle = r.color;
-        fwCtx.shadowColor = r.color;
-        fwCtx.lineWidth = FW_CONFIG.rocketRadius * 1.25;
-        fwCtx.beginPath();
-        fwCtx.moveTo(r.prevX, r.prevY);
-        fwCtx.lineTo(r.x, r.y);
-        fwCtx.stroke();
-
-        fwCtx.fillStyle = '#ffffff';
-        fwCtx.beginPath();
-        fwCtx.arc(r.x, r.y, FW_CONFIG.rocketRadius, 0, Math.PI * 2);
-        fwCtx.fill();
-
-        if (r.life <= 0 || r.y <= r.ty) {
-          burst(r.x, r.y, r.color);
-          rockets.splice(i, 1);
-        }
-      }
-
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const p = sparks[i];
-        p.prevX = p.x;
-        p.prevY = p.y;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.085;
-        p.vx *= 0.986;
-        p.alpha -= p.decay;
-
-        const a = Math.max(0, p.alpha);
-        fwCtx.globalAlpha = a;
-        fwCtx.strokeStyle = p.color;
-        fwCtx.shadowColor = p.color;
-        fwCtx.lineWidth = Math.max(1.8, p.size * 0.85);
-        fwCtx.beginPath();
-        fwCtx.moveTo(p.prevX, p.prevY);
-        fwCtx.lineTo(p.x, p.y);
-        fwCtx.stroke();
-
-        fwCtx.fillStyle = p.color;
-        fwCtx.beginPath();
-        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        fwCtx.fill();
-
-        if (p.alpha <= 0.02) sparks.splice(i, 1);
-      }
-
-      fwCtx.restore();
-      requestAnimationFrame(renderFireworks);
-    }
-    requestAnimationFrame(renderFireworks);
-
     let roundId = 0;
     let currentIndex = 0;
     let score = 0;
@@ -3250,7 +3232,7 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       collectedWords = [];
       processingQueue = false;
       onCeiling = false;
-      fwUntil = 0;
+      stopFireworksNow();
 
       hangingLayer.innerHTML = '';
       sentenceBanner.className = '';
@@ -3354,7 +3336,8 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       const item = queue.shift();
 
       const goToWord = () => {
-        moveSpider(item.xPct, 16, 180, 360, 'crawling', token, () => {
+        // Bò ngang trên trần nhà theo tư thế con nhện (đầu hướng sang trái)
+        moveSpider(item.xPct, 16, -90, 360, 'crawling', token, () => {
           item.btn.classList.add('picked');
           collectedWords.push(item.word);
           carriedSlipEl.textContent = item.word;
@@ -3365,8 +3348,9 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       };
 
       if (!onCeiling) {
-        moveSpider(90, 62, -90, 240, 'crawling', token, () => {
-          moveSpider(90, 16, -90, 460, 'crawling', token, () => {
+        // Bò thẳng lên tường phải theo tư thế con nhện (đầu hướng lên)
+        moveSpider(90, 62, 0, 240, 'crawling', token, () => {
+          moveSpider(90, 16, 0, 460, 'crawling', token, () => {
             onCeiling = true;
             goToWord();
           });
@@ -3415,7 +3399,7 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       viTranslation.textContent = q.vi;
       viTranslation.className = 'visible';
 
-      fwUntil = performance.now() + 1000;
+      fwUntil = performance.now() + FW_DURATION_MS;
       nextRocket = performance.now();
       playWinNotes(token);
 
@@ -3488,7 +3472,8 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       loadSentence(currentIndex);
     });
     btnMusic.addEventListener('click', () => setMusic(!musicEnabled));
-const helpModal = document.getElementById('help-modal');
+
+    const helpModal = document.getElementById('help-modal');
     const btnHelp = document.getElementById('btn-help');
     const btnCloseHelp = document.getElementById('btn-close-help');
 
@@ -3505,6 +3490,7 @@ const helpModal = document.getElementById('help-modal');
         helpModal.classList.remove('visible');
       }
     });
+
     loadSentence(0);
   </script>
 </body>
