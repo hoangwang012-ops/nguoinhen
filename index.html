@@ -31,7 +31,6 @@
       background: linear-gradient(180deg, #fff6e5 0%, #fde6c4 76%, #f4d19f 100%);
     }
 
-    /* Warm Room Lighting Overlay */
     .room-lighting {
       position: absolute;
       inset: 0;
@@ -66,7 +65,7 @@
       z-index: 5;
     }
 
-    /* Right Wall (Spider-Man climbing surface) */
+    /* Right Wall */
     .right-wall {
       position: absolute;
       top: 0;
@@ -206,21 +205,15 @@
 
     .hud-title {
       font-weight: 900;
-      font-size: clamp(23px, 1.9vw, 16px);
+      font-size: clamp(25px, 1.9vw, 16px);
       color: #b91c1c;
       line-height: 1.2;
     }
 
-    .hud-status {
-      font-weight: 700;
-      font-size: clamp(11px, 1.5vw, 13px);
-      color: #334155;
-      line-height: 1.25;
-    }
-
+    
     .hud-stat {
       font-weight: 900;
-      font-size: clamp(12px, 1.6vw, 14px);
+      font-size: clamp(20px, 1.6vw, 14px);
       color: #1d4ed8;
     }
 
@@ -340,30 +333,20 @@
       will-change: left, top, transform;
     }
 
-    /* Hai SVG: 1 cái đứng/giữ câu/buồn, 1 cái tư thế con nhện đang bò trên tường/trần */
-    #sp-svg-stand {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    #sp-svg-crawl {
-      display: none;
-      width: 100%;
-      height: 100%;
-    }
+    #sp-svg-stand { display: block; width: 100%; height: 100%; }
+    #sp-svg-crawl { display: none; width: 100%; height: 100%; }
 
-    /* Khi leo tường hoặc bò trần -> chuyển sang SVG tư thế con nhện đang bò */
     #spiderman.crawling #sp-svg-stand { display: none; }
     #spiderman.crawling #sp-svg-crawl { display: block; }
 
-    /* Khớp tay chân cho tư thế đứng */
+    /* Khớp đứng */
     #sp-head { transform-origin: 60px 44px; transition: transform 0.35s ease; }
     #sp-arm-left { transform-origin: 38px 60px; transition: transform 0.3s ease; }
     #sp-arm-right { transform-origin: 82px 60px; transition: transform 0.3s ease; }
     #sp-leg-left { transform-origin: 48px 115px; transition: transform 0.3s ease; }
     #sp-leg-right { transform-origin: 72px 115px; transition: transform 0.3s ease; }
 
-    /* Khớp cho tư thế con nhện đang bò (4 chi gập dang rộng bám bề mặt) */
+    /* Khớp bò (nhìn từ sau lưng — úp mặt vào tường/trần) */
     #sp-crawl-arm-l { transform-origin: 54px 66px; }
     #sp-crawl-arm-r { transform-origin: 86px 66px; }
     #sp-crawl-leg-l { transform-origin: 56px 104px; }
@@ -403,12 +386,11 @@
     #spiderman.holding #sp-leg-left { transform: rotate(6deg); }
     #spiderman.holding #sp-leg-right { transform: rotate(-6deg); }
 
-    /* Sad drooping pose on incorrect answer */
+    /* Sad drooping pose */
     #spiderman.sad #sp-head { transform: rotate(26deg) translate(3px, 6px); }
     #spiderman.sad #sp-arm-left { transform: rotate(-18deg) translateY(5px); }
     #spiderman.sad #sp-arm-right { transform: rotate(18deg) translateY(5px); }
 
-    /* Carried slip attached to Spider-Man while climbing */
     #carried-slip {
       position: absolute;
       left: 50%;
@@ -514,7 +496,7 @@
       animation: popIn 0.3s ease;
     }
 
-    /* Red Answer Banner on Wrong Answer */
+    /* Red Answer Banner */
     #wrong-banner {
       display: none;
       position: fixed;
@@ -582,7 +564,7 @@
       flex-wrap: wrap;
     }
 
-    /* Controls Bar elevated cleanly above bottom edge */
+    /* Controls Bar */
     .controls-bar {
       position: fixed;
       bottom: 56px;
@@ -639,9 +621,7 @@
       padding: 16px;
     }
 
-    #help-modal.visible {
-      display: flex;
-    }
+    #help-modal.visible { display: flex; }
 
     .help-card {
       width: min(94vw, 1020px);
@@ -665,21 +645,14 @@
     .help-list {
       margin: 0 0 16px 0;
       padding-left: 20px;
-      font-size: clamp(24px, 2vw, 16px);
+      font-size: clamp(22px, 2vw, 16px);
       line-height: 1.55;
       font-weight: 600;
     }
 
-    .help-list li {
-      margin-bottom: 6px;
-    }
+    .help-list li { margin-bottom: 6px; }
+    .help-actions { display: flex; justify-content: center; }
 
-    .help-actions {
-      display: flex;
-      justify-content: center;
-    }
-
-    /* Fireworks Canvas */
     #fw-canvas {
       position: fixed;
       inset: 0;
@@ -692,7 +665,6 @@
 </head>
 <body>
   <div id="room">
-    <!-- Room Scenery -->
     <div class="room-lighting"></div>
     <div class="ceiling"></div>
     <div class="ceiling-beam"></div>
@@ -705,12 +677,10 @@
     <div class="baseboard"></div>
     <div class="floor"></div>
 
-    <!-- Top HUD -->
     <header class="hud-top">
       <div class="hud-card">
         <div>
-          <div class="hud-title">🕸️NGƯỜI NHỆN HỌC TIẾNG ANH (2000 CÂU)</div>
-          <div class="hud-status" id="status-text">Nhấn BẮT ĐẦU hoặc chọn từng từ trên trần nhà!</div>
+          <div class="hud-title">🕸️ NGƯỜI NHỆN HỌC TIẾNG ANH(2000 CÂU)</div>
         </div>
       </div>
       <div class="hud-card">
@@ -720,10 +690,8 @@
       </div>
     </header>
 
-    <!-- Hanging Paper Slips -->
     <div id="hanging-layer"></div>
 
-    <!-- Center Assembled Sentence & Translation -->
     <div id="banner-layer">
       <div id="sentence-banner"></div>
       <div id="vi-translation"></div>
@@ -733,7 +701,7 @@
     <div id="spiderman" aria-label="Spider-Man">
       <div id="carried-slip"></div>
 
-      <!-- 1. TƯ THẾ ĐỨNG / GIỮ CÂU / BUỒN -->
+      <!-- 1. TƯ THẾ ĐỨNG / GIỮ CÂU / BUỒN (mặt hướng ra ngoài) -->
       <svg id="sp-svg-stand" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
         <g id="sp-leg-left">
           <path d="M48 112 L42 152 L34 166 L49 169 L54 152 L57 114 Z" fill="#1d4ed8" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
@@ -779,22 +747,18 @@
         </g>
       </svg>
 
-      <!-- 2. TƯ THẾ CON NHỆN ĐANG BÒ (áp dụng khi leo tường và bò trần nhà) -->
+      <!-- 2. TƯ THẾ BÒ ÚP MẶT VÀO TƯỜNG / TRẦN NHÀ (nhìn từ phía sau lưng & gáy, KHÔNG lộ mắt) -->
       <svg id="sp-svg-crawl" viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg">
-        <!-- Bóng đổ bám tường / trần -->
-        <ellipse cx="70" cy="88" rx="44" ry="52" fill="rgba(0,0,0,0.16)"/>
+        <ellipse cx="70" cy="86" rx="46" ry="54" fill="rgba(0,0,0,0.18)"/>
 
-        <!-- Chân trái gập dang rộng như chân nhện -->
         <g id="sp-crawl-leg-l">
           <path d="M58 100 L22 114 L26 144" fill="none" stroke="#111827" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M58 100 L22 114 L26 144" fill="none" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Ống chân đỏ + bàn chân bám tường -->
           <path d="M24 128 L26 144" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
           <path d="M18 144 L34 146" fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round"/>
           <path d="M19 144 L33 145.5" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
         </g>
 
-        <!-- Chân phải gập dang rộng như chân nhện -->
         <g id="sp-crawl-leg-r">
           <path d="M82 100 L118 114 L114 144" fill="none" stroke="#111827" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M82 100 L118 114 L114 144" fill="none" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
@@ -803,18 +767,14 @@
           <path d="M107 145.5 L121 144" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
         </g>
 
-        <!-- Tay trái vươn ra bám phía trước giống chân trước con nhện -->
         <g id="sp-crawl-arm-l">
           <path d="M55 66 L18 54 L28 22" fill="none" stroke="#111827" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M55 66 L18 54 L28 22" fill="none" stroke="#dc2626" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Mảng xanh ở bắp tay -->
           <path d="M44 62 L27 57" fill="none" stroke="#1d4ed8" stroke-width="7.5" stroke-linecap="round"/>
-          <!-- Bàn tay bám xòe ngón -->
           <circle cx="29" cy="20" r="6.5" fill="#dc2626" stroke="#111827" stroke-width="2.4"/>
           <path d="M24 15 L20 11 M29 14 L29 9 M34 15 L38 12" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
         </g>
 
-        <!-- Tay phải vươn ra bám phía trước giống chân trước con nhện -->
         <g id="sp-crawl-arm-r">
           <path d="M85 66 L122 54 L112 22" fill="none" stroke="#111827" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M85 66 L122 54 L112 22" fill="none" stroke="#dc2626" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -823,33 +783,29 @@
           <path d="M106 15 L102 12 M111 14 L111 9 M116 15 L120 11" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
         </g>
 
-        <!-- Thân và đầu ép thấp sát bề mặt nhìn từ trên lưng (kiểu con nhện) -->
         <g id="sp-crawl-body">
-          <!-- Thân xanh + lưng đỏ -->
-          <ellipse cx="70" cy="84" rx="22" ry="28" fill="#1d4ed8" stroke="#111827" stroke-width="2.8"/>
-          <path d="M51 74 Q70 54 89 74 Q82 100 70 104 Q58 100 51 74 Z" fill="#dc2626" stroke="#111827" stroke-width="2.1"/>
-          <!-- Mạng nhện trên lưng -->
-          <path d="M70 60 L70 103 M56 69 L84 93 M84 69 L56 93" stroke="#111827" stroke-width="1.15" opacity="0.78"/>
-          <!-- Đai lưng đỏ -->
-          <path d="M52 101 Q70 108 88 101" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
-          <!-- Biểu tượng con nhện trên lưng -->
-          <g fill="#111827">
-            <ellipse cx="70" cy="81" rx="4.5" ry="6.2"/>
-            <circle cx="70" cy="73" r="2.8"/>
-            <path d="M66 77 L58 70 M66 80 L56 80 M66 83 L58 90 M66 85 L61 95 M74 77 L82 70 M74 80 L84 80 M74 83 L82 90 M74 85 L79 95" stroke="#111827" stroke-width="1.9" stroke-linecap="round"/>
+          <ellipse cx="70" cy="84" rx="22.5" ry="29" fill="#1d4ed8" stroke="#111827" stroke-width="2.8"/>
+          <path d="M50 72 Q70 53 90 72 Q83 102 70 106 Q57 102 50 72 Z" fill="#dc2626" stroke="#111827" stroke-width="2.2"/>
+          <path d="M70 59 L70 105 M55 68 L85 95 M85 68 L55 95 M52 80 Q70 86 88 80 M55 91 Q70 96 85 91" fill="none" stroke="#111827" stroke-width="1.15" opacity="0.72"/>
+          <path d="M52 102 Q70 109 88 102" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#dc2626" stroke="#111827" stroke-width="1.6">
+            <ellipse cx="70" cy="82" rx="6" ry="7.2" fill="#dc2626"/>
           </g>
-          <!-- Đầu nhìn về hướng bò -->
-          <ellipse cx="70" cy="46" rx="16.5" ry="18.5" fill="#dc2626" stroke="#111827" stroke-width="2.7"/>
-          <path d="M70 28 L70 64 M55 40 L85 52 M85 40 L55 52" stroke="#111827" stroke-width="1.1" opacity="0.72"/>
-          <ellipse cx="70" cy="46" rx="10" ry="11.5" fill="none" stroke="#111827" stroke-width="1" opacity="0.6"/>
-          <!-- Đôi mắt trắng viền đen sắc nét -->
-          <path d="M56 38 Q62 32 67 42 Q61 46 56 38 Z" fill="#ffffff" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M84 38 Q78 32 73 42 Q79 46 84 38 Z" fill="#ffffff" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+          <g fill="#111827">
+            <ellipse cx="70" cy="82" rx="5.2" ry="6.8"/>
+            <circle cx="70" cy="73" r="3"/>
+            <path d="M65 77 L56 69 M65 80 L55 80 M65 84 L56 91 M65 87 L60 96 M75 77 L84 69 M75 80 L85 80 M75 84 L84 91 M75 87 L80 96" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="70" cy="45" rx="16.5" ry="18" fill="#dc2626" stroke="#111827" stroke-width="2.7"/>
+          <path d="M70 27 L70 63 M58 32 L82 58 M82 32 L58 58 M54 41 Q70 46 86 41 M55 50 Q70 55 85 50" fill="none" stroke="#111827" stroke-width="1.1" opacity="0.72"/>
+          <ellipse cx="70" cy="45" rx="11" ry="12" fill="none" stroke="#111827" stroke-width="1.0" opacity="0.58"/>
+          <ellipse cx="70" cy="45" rx="5.5" ry="6" fill="none" stroke="#111827" stroke-width="1.0" opacity="0.52"/>
+          <ellipse cx="64" cy="36" rx="5" ry="2.6" fill="rgba(255,255,255,0.22)" transform="rotate(-22 64 36)"/>
         </g>
       </svg>
     </div>
 
-    <!-- Red Answer Banner (Wrong Answer) -->
+    <!-- Red Answer Banner -->
     <div id="wrong-banner">
       <div class="wrong-title">😢 Chưa đúng rồi!</div>
       <div class="wrong-sub">Thứ tự bạn đã chọn:</div>
@@ -870,7 +826,7 @@
         <ol class="help-list">
           <li>Nhấn <strong>BẮT ĐẦU</strong> để bật nhạc nền và bắt đầu lượt chơi.</li>
           <li>Chạm lần lượt vào các <strong>mảnh giấy treo trên trần nhà</strong> theo đúng thứ tự để ghép thành câu tiếng Anh hoàn chỉnh.</li>
-          <li>Người Nhện sẽ tự động leo tường lấy từng từ bạn đã chọn theo số thứ tự (1, 2, 3...).</li>
+          <li>Người Nhện sẽ úp mặt vào tường/trần, quay đầu về phía từ bạn chọn để lấy lần lượt theo số thứ tự (1, 2, 3...).</li>
           <li><strong>Ghép đúng:</strong> Cộng <strong>+10 điểm</strong>, hiện nghĩa tiếng Việt và bắn pháo hoa chúc mừng trong <strong>5 giây</strong>.</li>
           <li><strong>Ghép sai:</strong> Hiện bảng đỏ kèm đáp án đúng và nghĩa tiếng Việt để bạn sửa lại.</li>
           <li>Dùng nút <strong>LẤY TỰ ĐỘNG</strong> để xem Người Nhện tự ghép mẫu, <strong>LÀM LẠI</strong> để chơi lại câu hiện tại, hoặc <strong>CÂU TIẾP</strong> để sang câu mới.</li>
@@ -881,7 +837,6 @@
       </div>
     </div>
 
-    <!-- Bottom Controls Bar (elevated cleanly above bottom edge) -->
     <nav class="controls-bar">
       <button class="btn btn-red" id="btn-start">BẮT ĐẦU</button>
       <button class="btn btn-blue" id="btn-auto">LẤY TỰ ĐỘNG</button>
@@ -891,12 +846,11 @@
       <button class="btn btn-teal" id="btn-help">HƯỚNG DẪN</button>
     </nav>
 
-    <!-- Fireworks Canvas -->
     <canvas id="fw-canvas"></canvas>
   </div>
 
   <script>
-    const SENTENCES = Object.freeze([
+      const SENTENCES = Object.freeze([
   Object.freeze({ en: "The cat sits on the mat.", vi: "Con mèo ngồi trên chiếc chiếu." }),
   Object.freeze({ en: "A big dog runs fast.", vi: "Một con chó to chạy nhanh." }),
   Object.freeze({ en: "Birds fly in the sky.", vi: "Những chú chim bay trên bầu trời." }),
@@ -2900,6 +2854,58 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
 ]);
 
 
+    const LAST_SENTENCE_KEY = 'nguoinchen_last_en_v1';
+
+    function randomInt(maxExclusive) {
+      if (maxExclusive <= 1) return 0;
+      const cryptoObj = window.crypto || window.msCrypto;
+      if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
+        const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+        const buf = new Uint32Array(1);
+        let val = 0;
+        do {
+          cryptoObj.getRandomValues(buf);
+          val = buf[0];
+        } while (val >= limit);
+        return val % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function shuffleExact(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = randomInt(i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function readLastSentenceEn() {
+      try {
+        return localStorage.getItem(LAST_SENTENCE_KEY) || '';
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function saveLastSentenceEn(en) {
+      try {
+        localStorage.setItem(LAST_SENTENCE_KEY, en);
+      } catch (_) {}
+    }
+
+    function buildShuffledDeck(avoidFirstEn = '') {
+      let deck = shuffleExact(SENTENCES);
+      if (deck.length > 1 && avoidFirstEn && deck[0].en === avoidFirstEn) {
+        const swapIdx = 1 + randomInt(deck.length - 1);
+        [deck[0], deck[swapIdx]] = [deck[swapIdx], deck[0]];
+      }
+      return deck;
+    }
+
+    let sessionSentences = buildShuffledDeck(readLastSentenceEn());
+
     const WIN_NOTES = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
     const LOSE_NOTES = [523.25, 493.88, 466.16, 440.00, 415.30, 392.00, 369.99, 349.23, 329.63, 311.13, 293.66, 277.18, 261.63];
 
@@ -3183,6 +3189,8 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
     let collectedWords = [];
     let processingQueue = false;
     let onCeiling = false;
+    let currentSpiderX = 84;
+    let currentSpiderY = 66;
 
     function safeTimeout(fn, ms, token = roundId) {
       return setTimeout(() => {
@@ -3192,6 +3200,8 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
     }
 
     function setSpiderImmediate(leftPct, topPct, rotDeg, cls = '') {
+      currentSpiderX = leftPct;
+      currentSpiderY = topPct;
       spidermanEl.style.transition = 'none';
       spidermanEl.className = cls;
       spidermanEl.style.left = leftPct + '%';
@@ -3201,26 +3211,30 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
 
     function moveSpider(leftPct, topPct, rotDeg, durationMs, cls, token, onDone) {
       if (token !== roundId) return;
+      currentSpiderX = leftPct;
+      currentSpiderY = topPct;
       spidermanEl.className = cls;
-      spidermanEl.style.transition = `left ${durationMs}ms linear, top ${durationMs}ms linear, transform 220ms ease`;
+      spidermanEl.style.transition = `left ${durationMs}ms linear, top ${durationMs}ms linear, transform 180ms ease`;
       spidermanEl.style.left = leftPct + '%';
       spidermanEl.style.top = topPct + '%';
       spidermanEl.style.transform = `translate(-50%, -50%) rotate(${rotDeg}deg)`;
       safeTimeout(onDone, durationMs, token);
     }
 
-    function shuffleExact(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
+    function updateHud() {
+      progressText.textContent = `Câu ${currentIndex + 1}/${sessionSentences.length}`;
+      scoreText.textContent = `Điểm: ${score}`;
     }
 
-    function updateHud() {
-      progressText.textContent = `Câu ${currentIndex + 1}/${SENTENCES.length}`;
-      scoreText.textContent = `Điểm: ${score}`;
+    function advanceSentence() {
+      const prevEn = sessionSentences[currentIndex] ? sessionSentences[currentIndex].en : '';
+      if (currentIndex + 1 < sessionSentences.length) {
+        currentIndex++;
+      } else {
+        sessionSentences = buildShuffledDeck(prevEn);
+        currentIndex = 0;
+      }
+      loadSentence(currentIndex);
     }
 
     function loadSentence(idx) {
@@ -3245,7 +3259,9 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
 
       setSpiderImmediate(84, 66, 0, '');
 
-      const q = SENTENCES[idx];
+      const q = sessionSentences[idx];
+      saveLastSentenceEn(q.en);
+
       const exactWords = q.en.trim().split(/\s+/);
       const shuffled = shuffleExact(exactWords);
       const n = shuffled.length;
@@ -3285,8 +3301,7 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
         words.push(item);
       });
 
-      statusText.textContent = `Chọn lần lượt ${n} mảnh giấy trên trần nhà!`;
-      updateHud();
+            updateHud();
     }
 
     function refreshBadges() {
@@ -3312,9 +3327,7 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       queue.push(item);
       refreshBadges();
       playTone(500 + selectedIds.length * 40, 0.08, 0.035, 'sine');
-      statusText.textContent = `Người Nhện đang lấy "${item.word}" (${selectedIds.length}/${words.length})`;
-
-      if (!processingQueue) {
+            if (!processingQueue) {
         processNextInQueue(roundId);
       }
     }
@@ -3336,8 +3349,8 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       const item = queue.shift();
 
       const goToWord = () => {
-        // Bò ngang trên trần nhà theo tư thế con nhện (đầu hướng sang trái)
-        moveSpider(item.xPct, 16, -90, 360, 'crawling', token, () => {
+        const targetRot = item.xPct > currentSpiderX ? 90 : -90;
+        moveSpider(item.xPct, 16, targetRot, 380, 'crawling', token, () => {
           item.btn.classList.add('picked');
           collectedWords.push(item.word);
           carriedSlipEl.textContent = item.word;
@@ -3348,7 +3361,6 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       };
 
       if (!onCeiling) {
-        // Bò thẳng lên tường phải theo tư thế con nhện (đầu hướng lên)
         moveSpider(90, 62, 0, 240, 'crawling', token, () => {
           moveSpider(90, 16, 0, 460, 'crawling', token, () => {
             onCeiling = true;
@@ -3376,7 +3388,7 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
         });
         sentenceBanner.className = 'visible';
 
-        const q = SENTENCES[currentIndex];
+        const q = sessionSentences[currentIndex];
         const expectedWords = q.en.trim().split(/\s+/);
         const isCorrect =
           collectedWords.length === expectedWords.length &&
@@ -3394,8 +3406,7 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       state = 'won';
       score += 10;
       updateHud();
-      statusText.textContent = '🎉 CHÍNH XÁC! Chúc mừng bạn!';
-
+     
       viTranslation.textContent = q.vi;
       viTranslation.className = 'visible';
 
@@ -3409,10 +3420,9 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
         safeTimeout(() => {
           sentenceBanner.className = '';
           sentenceBanner.innerHTML = '';
-          moveSpider(84, 66, 0, 620, 'crawling', token, () => {
+          moveSpider(84, 66, 120, 620, 'crawling', token, () => {
             setSpiderImmediate(84, 66, 0, '');
-            statusText.textContent = 'Nhấn CÂU TIẾP để sang câu mới nhé!';
-          });
+                      });
         }, 1150, token);
       }, 5000, token);
     }
@@ -3440,14 +3450,13 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
       getAudio();
       if (!musicEnabled) setMusic(true);
       if (state === 'idle' && selectedIds.length === 0) {
-        statusText.textContent = `Đã bật nhạc Turkish March! Hãy chọn ${words.length} từ trên trần nhà.`;
-      }
+              }
     });
 
     btnAuto.addEventListener('click', () => {
       if (state === 'presenting' || state === 'won' || state === 'lost') return;
       getAudio();
-      const target = SENTENCES[currentIndex].en.trim().split(/\s+/);
+      const target = sessionSentences[currentIndex].en.trim().split(/\s+/);
       const used = new Set(selectedIds);
       target.forEach(tw => {
         const match = words.find(w => w.word === tw && !used.has(w.id));
@@ -3462,33 +3471,19 @@ Object.freeze({ en: "The cat plants small trees during breaks.", vi: "Con mèo t
     });
 
     btnReset.addEventListener('click', () => loadSentence(currentIndex));
-    btnNext.addEventListener('click', () => {
-      currentIndex = (currentIndex + 1) % SENTENCES.length;
-      loadSentence(currentIndex);
-    });
+    btnNext.addEventListener('click', advanceSentence);
     btnRetryModal.addEventListener('click', () => loadSentence(currentIndex));
-    btnNextModal.addEventListener('click', () => {
-      currentIndex = (currentIndex + 1) % SENTENCES.length;
-      loadSentence(currentIndex);
-    });
+    btnNextModal.addEventListener('click', advanceSentence);
     btnMusic.addEventListener('click', () => setMusic(!musicEnabled));
 
     const helpModal = document.getElementById('help-modal');
     const btnHelp = document.getElementById('btn-help');
     const btnCloseHelp = document.getElementById('btn-close-help');
 
-    btnHelp.addEventListener('click', () => {
-      helpModal.classList.add('visible');
-    });
-
-    btnCloseHelp.addEventListener('click', () => {
-      helpModal.classList.remove('visible');
-    });
-
+    btnHelp.addEventListener('click', () => helpModal.classList.add('visible'));
+    btnCloseHelp.addEventListener('click', () => helpModal.classList.remove('visible'));
     helpModal.addEventListener('click', (e) => {
-      if (e.target === helpModal) {
-        helpModal.classList.remove('visible');
-      }
+      if (e.target === helpModal) helpModal.classList.remove('visible');
     });
 
     loadSentence(0);
